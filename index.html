@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Слоти</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Слоти</h1>
+    <h3 id="nick"></h3>
+    <div id="attempts"></div>
+
+    <div class="Sloti">
+      <img><img><img>
+      <img><img><img>
+      <img><img><img>
+    </div>
+    <button id="actionButton">Крутити</button>
+    <p id="message"></p>
+  </div>
+
+  <script>
+const symbols = [
+"PICK.jpg",
+"UMBRELLA.jpg",
+"SEVEN.jpg",
+"OOO.jpg",
+"KUBIKI.jpg"];
+const Nick = document.getElementById("nick");
+const Attempt = document.getElementById("attempts");
+const Message = document.getElementById("message");
+const Sloti = Array.from(document.querySelectorAll(".Sloti img"));
+const Button = document.getElementById("actionButton");
+
+let username = prompt("Ваше ім'я:") || "Гравець";
+Nick.textContent = `Гравець: ${username}`;
+
+let tries = 1;
+let ended = false;
+
+Attempt.textContent = `Спроба ${tries} з 3`;
+
+function rollSloti() {
+  if (ended) return;
+
+  for (let i = 0; i < Sloti.length; i++) {
+    const randomIndex = Math.floor(Math.random() * symbols.length);
+    Sloti[i].src = `Photos/${symbols[randomIndex]}`;
+  }
+
+  let winner = false;
+  for (let row = 0; row < 3; row++) {
+    const start = row * 3;
+    if (Sloti[start].src === Sloti[start+1].src && Sloti[start].src === Sloti[start+2].src) {
+      winner = true;
+      break;
+    }
+  }
+
+  if (winner) {
+    Message.textContent = "Вітаємо, виграш!";
+    Message.style.color = "#ffd700";
+    Button.textContent = "Грати ще";
+    ended = true;
+  } else if (tries >= 3) {
+    Message.textContent = "Програш!";
+    Message.style.color = "#ff3b5a";
+    Button.textContent = "Спробувати знову";
+    ended = true;
+  } else {
+    tries++;
+    Attempt.textContent = `Спроба ${tries} з 3`;
+    Message.textContent = "Спробуйте ще!";
+    Message.style.color = "#a29bff";
+  }
+}
+
+function restartGame() {
+  tries = 1;
+  ended = false;
+  Attempt.textContent = `Спроба ${tries} з 3`;
+  Message.textContent = "";
+  Message.style.color = "#fff";
+  Button.textContent = "Крутити";
+  Sloti.forEach(r => r.src = "Question.jpg");
+}
+
+Button.addEventListener("click", () => {
+  ended ? restartGame() : rollSloti();
+});
+  </script>
+</body>
+</html>
